@@ -864,11 +864,10 @@ html:has(.landing) { overscroll-behavior-y: none; }
 }
 
 /* ---------- Careers page (careers.html) ----------
-   Also the careers page. A headline with a tall photo, the three values,
-   a wide photo, a Walnut band on how people grow, who we look for, and a
-   Taupe box with the careers email. */
+   A headline beside a line drawing, the three values, who we look for,
+   the open roles, and one line that opens the portfolio form. */
 .page.cu { padding-top: 40px; }
-.cu__intro, .cu__hero, .cu__values, .cu__wide, .cu__look, .cu__join { max-width: 1440px; }
+.cu__intro, .cu__hero, .cu__values, .cu__look, .cu__join { max-width: 1440px; }
 .cu__intro { display: flex; justify-content: flex-end; }
 .cu__intro h1 { margin-bottom: 0; text-align: right; font-size: clamp(26px, 2.4vw, 32px); }
 .cu__intro h1::before { margin-left: auto; margin-bottom: 14px; }
@@ -914,8 +913,6 @@ html:has(.landing) { overscroll-behavior-y: none; }
 .cu__values b { display: block; font-family: var(--font-display); font-size: clamp(22px, 2vw, 28px); font-weight: 400; line-height: 1.1; }
 .cu__values li p { max-width: 32ch; margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-dim); }
 .cu__hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* for screen readers only */
-
-.cu__wide { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; margin-top: clamp(72px, 12vh, 128px); }
 
 /* Who we look for: a word cloud of qualities, centred, in sizes from
    xl to sm. Bigger words are darker; none use Olive, which is too faint
@@ -1058,7 +1055,6 @@ html:has(.landing) { overscroll-behavior-y: none; }
   .cu__hero { grid-template-columns: 1fr; gap: 32px; }
   .cu__values ul { grid-template-columns: 1fr; border-top: 0; }
   .cu__values li, .cu__values li + li { padding: 28px 0; border-left: 0; border-top: 1px solid var(--line); }
-  .cu__wide { aspect-ratio: 4 / 3; }
   .cu__cloud { gap: 4px 18px; }
   .cu__cloud--3d { height: 440px; }
   .cu__join .button, .cu__role .button { width: 100%; justify-content: center; box-sizing: border-box; }
