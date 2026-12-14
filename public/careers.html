@@ -33,14 +33,12 @@
       <h1 data-titles>careers</h1>
     </header>
 
-    <section class="cu__hero">
-      <div class="cu__text">
-        <p class="cu__headline">Room to create, grow and lead.</p>
-        <a class="button" href="#roles">See open roles &rarr;</a>
-      </div>
-      <!-- Four people round a table, seen from above, drawn in plain lines.
-           They arrive one by one; then a plan draws itself on the sheet and
-           the colour fan opens and closes, slowly, on a loop. CSS: .cu-art -->
+    <!-- HIDDEN (2026-12-15, at the user's request, until they say so): the
+         line drawing that sat beside the headline. Four people round a table,
+         seen from above; they arrive one by one, then a plan draws itself and
+         the colour fan opens and closes on a loop. CSS: .cu-art. To show it
+         again, put it back beside the headline and remove these markers.
+
       <svg class="cu__photo cu-art" viewBox="0 0 400 500" role="img" aria-label="Line drawing from above: four people round a table, working on a plan together">
         <rect x="110" y="150" width="180" height="200" rx="4"/>
         <g transform="rotate(-5 200 240)">
@@ -79,24 +77,36 @@
           <circle class="cu-art__fill" cx="0" cy="-3" r="12"/>
         </g></g>
       </svg>
+    END OF HIDDEN -->
+
+    <!-- One screen on a laptop: the headline on the left, the open roles and
+         the portfolio line on the right. On phones they stack. CSS: .cu__split -->
+    <div class="cu__split">
+    <section class="cu__hero">
+      <p class="cu__headline">Room to create, grow and lead.</p>
     </section>
+
+    <div class="cu__main">
+
+    <!-- HIDDEN (2026-12-15, at the user's request, until they say so): the
+         three values and the "Who we look for" word cloud. To show them
+         again, remove this comment's opening and closing markers.
+         The values: three promises to the people who join, one for each word
+         of the headline (create, grow, lead). The word cloud: the class on
+         each word sets its size (xl, lg, md, sm); careers.js turns it into a
+         slowly turning 3D sphere.
 
     <section class="cu__values">
       <h2 class="cu__hidden">What it is like here</h2>
       <ul>
-        <!-- Three promises to the people who join, one for each word of the
-             headline: create, grow, lead. Keep them true. -->
         <li><b>You see it through</b><p>Every stage, from concept to site.</p></li>
         <li><b>You learn on site</b><p>Site visits, makers' workshops, materials in hand.</p></li>
         <li><b>You lead early</b><p>Run a project with a principal beside you.</p></li>
       </ul>
     </section>
 
-
     <section class="cu__look">
       <h2>Who we look for</h2>
-      <!-- A word cloud: the class on each word sets its size (xl, lg, md, sm).
-           careers.js turns it into a slowly turning 3D sphere. -->
       <ul class="cu__cloud">
         <li class="md">open-minded</li>
         <li class="lg">eye for detail</li>
@@ -110,6 +120,7 @@
         <li class="md">happy to teach</li>
       </ul>
     </section>
+    END OF HIDDEN -->
 
     <!-- Open roles: one card per role. To add a role, copy an <article>;
          when a role is filled, delete its card (and the section if empty). -->
@@ -121,10 +132,8 @@
         <dl class="cu__facts">
           <div><dt>Location</dt><dd>Bengaluru</dd></div>
           <div><dt>Experience</dt><dd>2 to 3 years</dd></div>
-          <div class="cu__fact-wide"><dt>Work mode</dt><dd>Hybrid, 3 days a week from the studio office</dd></div>
+          <div class="cu__fact-wide"><dt>Work mode</dt><dd>Hybrid (3 days in studio)</dd></div>
         </dl>
-        <p class="cu__pitch">You will work directly with the founders on hospitality, F&amp;B, workspace and wellness projects, from the first client conversation through to site handover.</p>
-        <p class="cu__note">No portfolio link? Email a PDF to <a href="mailto:reach@studiograta.in">reach@studiograta.in</a>.</p>
       </article>
     </section>
 
@@ -172,6 +181,8 @@
         </form>
       </details>
     </section>
+    </div>
+    </div>
   </main>
   <script src="/careers.js"></script>
   <script src="/menu.js"></script>

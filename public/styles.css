@@ -864,23 +864,33 @@ html:has(.landing) { overscroll-behavior-y: none; }
 }
 
 /* ---------- Careers page (careers.html) ----------
-   A headline beside a line drawing, the three values, who we look for,
-   the open roles, and one line that opens the portfolio form. */
-.page.cu { padding-top: 40px; }
+   One screen on a laptop: the headline beside the open roles and one
+   line that opens the portfolio form. The line drawing, the three values
+   and the "who we look for" word cloud are hidden for now (commented out
+   in careers.html); their styles stay here for when they come back. */
+.page.cu { padding-top: 40px; padding-bottom: 64px; }
 .cu__intro, .cu__hero, .cu__values, .cu__look, .cu__join { max-width: 1440px; }
 .cu__intro { display: flex; justify-content: flex-end; }
 .cu__intro h1 { margin-bottom: 0; text-align: right; font-size: clamp(26px, 2.4vw, 32px); }
 .cu__intro h1::before { margin-left: auto; margin-bottom: 14px; }
 .cu h2 { margin: 0 0 24px; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; text-transform: lowercase; }
 
-.cu__hero {
+/* One screen on a laptop: the headline on the left, the open roles and
+   the portfolio line on the right */
+.cu__split {
+  max-width: 1440px;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: clamp(40px, 6vw, 96px);
-  align-items: center;
+  align-items: start;
   margin-top: clamp(24px, 4vh, 48px);
 }
-.cu__headline { margin: 0 0 32px; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; font-weight: 400; text-wrap: balance; }
+.cu__headline { max-width: 12ch; margin: 0; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.1; font-weight: 400; text-wrap: balance; }
+.cu__split .cu__roles { margin-top: 0; }
+/* The headline sits level with the middle of the roles; once the form
+   is open it stays at the top */
+.cu__split .cu__hero { align-self: center; }
+.cu__split:has(.cu__apply[open]) .cu__hero { align-self: start; }
 .cu__photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: color-mix(in srgb, var(--mothwing-taupe) 25%, transparent); }
 /* The drawing in place of the photo: walnut lines only, gentle movement */
 .cu-art { --paper: color-mix(in srgb, var(--mothwing-taupe) 25%, var(--background)); background: var(--paper); fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -966,15 +976,14 @@ html:has(.landing) { overscroll-behavior-y: none; }
 
 /* Open roles: one listing per role under an Olive line. Title with
    "Apply" level on the right, then a row of labelled facts (the same
-   small-caps labels as Type / Scope / Seats on the Work page), then
-   one line about the role and a small note. On phones Location and
-   Experience share a row, Work mode takes the next one, and "Apply"
-   moves below the line about the role. */
+   small-caps labels as Type / Scope / Seats on the Work page). On
+   phones Location and Experience share a row, Work mode takes the next
+   one, and "Apply" moves below the facts. */
 .cu__roles { max-width: 1440px; margin-top: clamp(72px, 12vh, 128px); scroll-margin-top: 32px; }
 .cu__role {
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas: "title apply" "facts facts" "pitch pitch" "note note";
+  grid-template-areas: "title apply" "facts facts";
   align-items: center;
   column-gap: 32px;
   padding-top: 32px;
@@ -988,35 +997,28 @@ html:has(.landing) { overscroll-behavior-y: none; }
   display: grid;
   grid-template-columns: repeat(3, max-content);
   gap: 16px clamp(32px, 5vw, 72px);
-  margin: 28px 0;
+  margin: 28px 0 0;
   padding: 20px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .cu__facts dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
 .cu__facts dd { margin: 6px 0 0; font-size: 15px; }
-.cu__pitch { grid-area: pitch; max-width: 640px; margin: 0; font-size: 17px; line-height: 1.55; }
-.cu__note { grid-area: note; margin: 16px 0 0; font-size: 14px; color: var(--text-dim); }
-.cu__note a { color: var(--text); }
 
-/* Join the studio: one quiet line under the open roles, "No open role
-   that fits? Send your portfolio". Clicking it opens the form below. */
-.cu__join {
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--mothwing-taupe);
-  scroll-margin-top: 32px;
-}
+/* Join the studio: one quiet line under the open roles' last line, "No
+   open role that fits? Send your portfolio". Clicking it opens the form
+   below. */
+.cu__join { padding-top: 24px; scroll-margin-top: 32px; }
 .cu__apply summary {
   display: inline;
   list-style: none;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--text-dim);
   cursor: pointer;
 }
 .cu__apply summary::-webkit-details-marker { display: none; }
-.cu__apply summary span { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+.cu__apply summary span { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
 .cu__apply summary:hover span { text-decoration-color: var(--text); }
 .cu__apply[open] .cu__form { margin-top: 32px; }
 
@@ -1052,13 +1054,13 @@ html:has(.landing) { overscroll-behavior-y: none; }
 
 @media (max-width: 760px) {
   .page.cu { padding: 40px 24px 64px; }
-  .cu__hero { grid-template-columns: 1fr; gap: 32px; }
+  .cu__split { grid-template-columns: 1fr; gap: 48px; }
   .cu__values ul { grid-template-columns: 1fr; border-top: 0; }
   .cu__values li, .cu__values li + li { padding: 28px 0; border-left: 0; border-top: 1px solid var(--line); }
   .cu__cloud { gap: 4px 18px; }
   .cu__cloud--3d { height: 440px; }
   .cu__join .button, .cu__role .button { width: 100%; justify-content: center; box-sizing: border-box; }
-  .cu__role { grid-template-columns: 1fr; grid-template-areas: "title" "facts" "pitch" "apply" "note"; padding-top: 28px; }
+  .cu__role { grid-template-columns: 1fr; grid-template-areas: "title" "facts" "apply"; padding-top: 28px; }
   .cu__facts { grid-template-columns: 1fr 1fr; margin: 24px 0; }
   .cu__fact-wide { grid-column: 1 / -1; }
   .cu__applyrole { margin-top: 28px; }
