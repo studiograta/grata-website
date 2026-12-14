@@ -241,7 +241,7 @@ function setUpApplication(form) {
           '<p class="cu__sent">Thank you. We have your application and will be in touch if there is a good fit.</p>');
       })
       .catch(function () {
-        statusLine.textContent = "Sorry, that did not go through. Please email shifaz@studiograta.in instead.";
+        statusLine.textContent = "Sorry, that did not go through. Please email reach@studiograta.in instead.";
       })
       .finally(function () {
         button.disabled = false;

@@ -967,6 +967,40 @@ html:has(.landing) { overscroll-behavior-y: none; }
 .cu__cloud--3d .md { font-size: clamp(19px, 1.7vw, 24px); }
 .cu__cloud--3d .sm { font-size: clamp(17px, 1.4vw, 20px); }
 
+/* Open roles: one listing per role under an Olive line. Title with
+   "Apply" level on the right, then a row of labelled facts (the same
+   small-caps labels as Type / Scope / Seats on the Work page), then
+   one line about the role and a small note. On phones the facts go
+   two by two and "Apply" moves below the line about the role. */
+.cu__roles { max-width: 1440px; margin-top: clamp(72px, 12vh, 128px); }
+.cu__role {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title apply" "facts facts" "pitch pitch" "note note";
+  align-items: center;
+  column-gap: 32px;
+  padding-top: 32px;
+  border-top: 2px solid var(--accent);
+}
+.cu__role + .cu__role { margin-top: 64px; }
+.cu__role h3 { grid-area: title; margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 30px); font-weight: 400; line-height: 1.1; }
+.cu__applyrole { grid-area: apply; }
+.cu__facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 16px clamp(32px, 5vw, 72px);
+  margin: 28px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cu__facts dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+.cu__facts dd { margin: 6px 0 0; font-size: 15px; }
+.cu__pitch { grid-area: pitch; max-width: 640px; margin: 0; font-size: 17px; line-height: 1.55; }
+.cu__note { grid-area: note; margin: 16px 0 0; font-size: 14px; color: var(--text-dim); }
+.cu__note a { color: var(--text); }
+
 /* Careers: a soft Taupe box with an Olive line on top */
 .cu__join {
   box-sizing: border-box;
@@ -1021,7 +1055,10 @@ html:has(.landing) { overscroll-behavior-y: none; }
   .cu__cloud { gap: 4px 18px; }
   .cu__cloud--3d { height: 440px; }
   .cu__join { margin: 72px -24px 0; padding: 40px 24px; }
-  .cu__join .button { width: 100%; justify-content: center; box-sizing: border-box; }
+  .cu__join .button, .cu__role .button { width: 100%; justify-content: center; box-sizing: border-box; }
+  .cu__role { grid-template-columns: 1fr; grid-template-areas: "title" "facts" "pitch" "apply" "note"; padding-top: 28px; }
+  .cu__facts { grid-template-columns: 1fr 1fr; margin: 24px 0; }
+  .cu__applyrole { margin-top: 28px; }
   .cu__pair { grid-template-columns: 1fr; }
 }
 
