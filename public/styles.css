@@ -970,8 +970,9 @@ html:has(.landing) { overscroll-behavior-y: none; }
 /* Open roles: one listing per role under an Olive line. Title with
    "Apply" level on the right, then a row of labelled facts (the same
    small-caps labels as Type / Scope / Seats on the Work page), then
-   one line about the role and a small note. On phones the facts go
-   two by two and "Apply" moves below the line about the role. */
+   one line about the role and a small note. On phones Location and
+   Experience share a row, Work mode takes the next one, and "Apply"
+   moves below the line about the role. */
 .cu__roles { max-width: 1440px; margin-top: clamp(72px, 12vh, 128px); }
 .cu__role {
   display: grid;
@@ -988,7 +989,7 @@ html:has(.landing) { overscroll-behavior-y: none; }
 .cu__facts {
   grid-area: facts;
   display: grid;
-  grid-template-columns: repeat(4, max-content);
+  grid-template-columns: repeat(3, max-content);
   gap: 16px clamp(32px, 5vw, 72px);
   margin: 28px 0;
   padding: 20px 0;
@@ -1058,6 +1059,7 @@ html:has(.landing) { overscroll-behavior-y: none; }
   .cu__join .button, .cu__role .button { width: 100%; justify-content: center; box-sizing: border-box; }
   .cu__role { grid-template-columns: 1fr; grid-template-areas: "title" "facts" "pitch" "apply" "note"; padding-top: 28px; }
   .cu__facts { grid-template-columns: 1fr 1fr; margin: 24px 0; }
+  .cu__fact-wide { grid-column: 1 / -1; }
   .cu__applyrole { margin-top: 28px; }
   .cu__pair { grid-template-columns: 1fr; }
 }
