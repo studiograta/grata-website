@@ -150,8 +150,8 @@ function setUpApplication(form) {
 
   var details = form.closest("details");
 
-  // "Join the studio" at the top (and any link that arrives with #join,
-  // such as old /culture#join links) scroll down and open the form in one go
+  // Any link to #join (such as old /culture#join links) scrolls down and
+  // opens the form in one go
   document.querySelectorAll('a[href="#join"]').forEach(function (link) {
     link.addEventListener("click", function () { details.open = true; });
   });

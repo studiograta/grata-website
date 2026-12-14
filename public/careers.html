@@ -36,7 +36,7 @@
     <section class="cu__hero">
       <div class="cu__text">
         <p class="cu__headline">Room to create, grow and lead.</p>
-        <a class="button" href="#join">Join the studio &rarr;</a>
+        <a class="button" href="#roles">See open roles &rarr;</a>
       </div>
       <!-- Four people round a table, seen from above, drawn in plain lines.
            They arrive one by one; then a plan draws itself on the sheet and
@@ -125,13 +125,12 @@
           <div class="cu__fact-wide"><dt>Work mode</dt><dd>Hybrid, 3 days a week from the studio office</dd></div>
         </dl>
         <p class="cu__pitch">You will work directly with the founders on hospitality, F&amp;B, workspace and wellness projects, from the first client conversation through to site handover.</p>
-        <p class="cu__note">No portfolio link? Email a PDF under 10 MB to <a href="mailto:reach@studiograta.in">reach@studiograta.in</a> with your name in the subject line.</p>
+        <p class="cu__note">No portfolio link? Email a PDF to <a href="mailto:reach@studiograta.in">reach@studiograta.in</a>.</p>
       </article>
     </section>
 
     <section class="cu__join" id="join">
-      <h2>Join the studio</h2>
-      <p>No open role that fits? Send us your portfolio anyway.</p>
+      <h2 class="cu__hidden">Join the studio</h2>
 
       <!-- "Send your portfolio" opens the application form. careers.js sends it
            to the "Grata Partner Intake" Google script (the same one as the
@@ -139,7 +138,7 @@
            emails them to shifaz@studiograta.in.
            data-turnstile: Cloudflare Turnstile site key ("verify you are human"). -->
       <details class="cu__apply">
-        <summary class="button">Send your portfolio &rarr;</summary>
+        <summary>No open role that fits? <span>Send your portfolio &rarr;</span></summary>
         <form class="contact__form cu__form" novalidate
               data-endpoint="https://script.google.com/macros/s/AKfycbxNwaiaqrAxKWYUqGJX78m2LL4WSgIPLvJxsfB40aNw2yMg7oCZY195XTWfIx-U9KFYLA/exec"
               data-turnstile="0x4AAAAAAFENbxcVGOnGmn8P">
@@ -173,7 +172,6 @@
           <p class="contact__status" role="status"></p>
         </form>
       </details>
-      <p class="cu__mail"><a href="mailto:reach@studiograta.in?subject=Careers%20at%20Studio%20Grata">reach@studiograta.in</a></p>
     </section>
   </main>
   <script src="/careers.js"></script>
