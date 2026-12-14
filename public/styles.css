@@ -863,7 +863,7 @@ html:has(.landing) { overscroll-behavior-y: none; }
   .connect__social { gap: 8px; } /* the four logos fit their half */
 }
 
-/* ---------- Culture page (culture.html) ----------
+/* ---------- Careers page (careers.html) ----------
    Also the careers page. A headline with a tall photo, the three values,
    a wide photo, a Walnut band on how people grow, who we look for, and a
    Taupe box with the careers email. */
@@ -941,7 +941,7 @@ html:has(.landing) { overscroll-behavior-y: none; }
 .cu__cloud .md { font-size: clamp(19px, 1.8vw, 25px); color: var(--text-dim); }
 .cu__cloud .sm { font-size: clamp(16px, 1.4vw, 19px); color: color-mix(in srgb, var(--dark-walnut) 62%, var(--milk)); }
 
-/* The 3D sphere (culture.js adds .cu__cloud--3d, except for people who
+/* The 3D sphere (careers.js adds .cu__cloud--3d, except for people who
    turn off motion, who keep the flat cloud above). Each word is placed in
    the middle and moved by the script; words at the back shrink and fade.
    Drag or swipe sideways to spin it. */
@@ -1035,7 +1035,7 @@ html:has(.landing) { overscroll-behavior-y: none; }
 .cu__join .contact__status { max-width: none; margin: 0; font-size: 15px; }
 .cu__join .cu__sent { margin: 0; font-size: 19px; color: var(--text); }
 
-/* Scroll animation (culture.js adds .cu--animate, so without the script
+/* Scroll animation (careers.js adds .cu--animate, so without the script
    everything simply shows) */
 .cu--animate .cu__values li::before { transform: scaleX(0); transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0s); }
 .cu--animate .cu__values li.is-in::before { transform: scaleX(1); }

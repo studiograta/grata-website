@@ -14,7 +14,7 @@
       ["/workplaces", "workplaces"],
     ]],
     ["/studio", "studio", [
-      ["/culture", "culture"],
+      ["/careers", "careers"],
       ["/makers", "makers"],
     ]],
     ["/journal/", "journal"],
@@ -27,7 +27,7 @@
     ["/studio", "studio"],
     ["/journal/", "journal"],
     ["/makers", "makers"],
-    ["/culture", "culture"],
+    ["/careers", "careers"],
     ["/connect", "connect"],
   ];
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";

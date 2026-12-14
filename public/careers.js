@@ -1,4 +1,4 @@
-// Culture page: values rise into place as they scroll into
+// Careers page: values rise into place as they scroll into
 // view (the look is in styles.css under .cu--animate), and the "who we look
 // for" words turn slowly on a 3D sphere. Both are skipped for people who
 // turn off motion, who see the finished page and a flat word cloud.
@@ -150,8 +150,8 @@ function setUpApplication(form) {
 
   var details = form.closest("details");
 
-  // "Join the studio" at the top (and the Careers link on Connect, which
-  // arrives with #join) scroll down and open the form in one go
+  // "Join the studio" at the top (and any link that arrives with #join,
+  // such as old /culture#join links) scroll down and open the form in one go
   document.querySelectorAll('a[href="#join"]').forEach(function (link) {
     link.addEventListener("click", function () { details.open = true; });
   });
