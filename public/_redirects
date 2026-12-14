@@ -1,8 +1,8 @@
 # Old addresses forward to the new ones (Cloudflare reads this file)
 /working-with-us /studio 301
 /working-with-us.html /studio 301
-/contact /connect 301
-/contact.html /connect 301
+/connect /contact 301
+/connect.html /contact 301
 /partners /makers 301
 /partners.html /makers 301
 /culture /careers 301

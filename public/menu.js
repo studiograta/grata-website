@@ -18,7 +18,7 @@
       ["/makers", "makers"],
     ]],
     ["/journal/", "journal"],
-    ["/connect", "connect"],
+    ["/contact", "contact"],
   ];
   // The burger's list on phones
   var pages = [
@@ -28,7 +28,7 @@
     ["/journal/", "journal"],
     ["/makers", "makers"],
     ["/careers", "careers"],
-    ["/connect", "connect"],
+    ["/contact", "contact"],
   ];
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   function link(p) {
